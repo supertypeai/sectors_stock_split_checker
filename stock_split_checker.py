@@ -215,7 +215,10 @@ class StockSplitChecker:
         self.errors = []
 
     def get_stock_split_records(self):
-        records, self.errors = build_records(fetch_ksei_rows(self.today))
+        try:
+            records, self.errors = build_records(fetch_ksei_rows(self.today))
+        except (requests.RequestException, ValueError, KeyError) as e:
+            records, self.errors = [], [f"KSEI unavailable, SahamIDX only this run: {e}"]
         try:
             response = requests.get(SAHAMIDX_URL, timeout=30)
             response.raise_for_status()
