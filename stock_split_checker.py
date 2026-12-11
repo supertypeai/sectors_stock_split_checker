@@ -31,14 +31,9 @@ HORIZON_DAYS = 60
 IDX_HOLIDAYS = holidays.financial_holidays("XIDX")
 DB_COLUMNS = ("symbol", "date", "split_ratio", "cum_date", "recording_date", "ratio")
 
-# KSEI files bonus shares under RIGHT DISTRIBUTION (next to rights issues) and splits / reverse splits under
-# MANDATORY CONVERSION (next to bond amortisations and mergers); MIXED DIVIDEND is cash plus a stock dividend or bonus.
-DIVIDEND_TYPES = {"STOCK DIVIDEND", "MIXED DIVIDEND"}
+# KSEI files splits / reverse splits under MANDATORY CONVERSION (next to bond amortisations and mergers). Bonus shares
+# and stock dividends belong in idx_ca_bonus, not here.
 SPLIT_TEXT = re.compile(r"stock split|nilai nominal", re.IGNORECASE)
-NUMBER = r"(\d[\d.,]*)\s*(?:\([^)]*\)\s*)?"
-PER_OLD_SHARE = re.compile(
-    rf"setiap {NUMBER}saham lama akan (?:memperoleh|mendapatkan) {NUMBER}saham (?:bonus|baru)", re.IGNORECASE
-)
 UNIT_RATIO = re.compile(r"unit saham\s*=?\s*(\d[\d.]*)\s*:\s*(\d[\d.]*)", re.IGNORECASE)
 NOMINAL = re.compile(r"Nominal Lama Rp\s*([\d.,]+).*?Nominal baru Rp\s*([\d.,]+)", re.IGNORECASE)
 
@@ -49,28 +44,18 @@ def to_number(text):
 
 
 def share_factor(row):
-    """New shares per old share for one KSEI corporate action row, None if it does not change share counts."""
+    """New shares per old share for a KSEI stock split row, None for any other corporate action."""
     text = re.sub(r"\s+", " ", re.sub(r"[\r\n]+", "", row["description"] or ""))
-    kind = row["type_of_ca"]
-
-    if kind == "MANDATORY CONVERSION":
-        if not SPLIT_TEXT.search(text):
-            return None
-        unit, nominal = UNIT_RATIO.search(text), NOMINAL.search(text)
-        from_unit = to_number(unit.group(2)) / to_number(unit.group(1)) if unit else None
-        from_nominal = to_number(nominal.group(1)) / to_number(nominal.group(2)) if nominal else None
-        if from_unit and from_nominal and from_unit != from_nominal:
-            raise ValueError(f"unit ratio {from_unit} disagrees with nominal ratio {from_nominal}: {text}")
-        factor = from_unit or from_nominal
-    elif kind in DIVIDEND_TYPES or (kind == "RIGHT DISTRIBUTION" and "saham bonus" in text.lower()):
-        match = PER_OLD_SHARE.search(text)
-        factor = 1 + to_number(match.group(2)) / to_number(match.group(1)) if match else None
-    else:
+    if row["type_of_ca"] != "MANDATORY CONVERSION" or not SPLIT_TEXT.search(text):
         return None
-
-    if not factor:
-        raise ValueError(f"no ratio found in {kind} row for {row['security_code']}: {text}")
-    return factor
+    unit, nominal = UNIT_RATIO.search(text), NOMINAL.search(text)
+    from_unit = to_number(unit.group(2)) / to_number(unit.group(1)) if unit else None
+    from_nominal = to_number(nominal.group(1)) / to_number(nominal.group(2)) if nominal else None
+    if from_unit and from_nominal and from_unit != from_nominal:
+        raise ValueError(f"unit ratio {from_unit} disagrees with nominal ratio {from_nominal}: {text}")
+    if not (from_unit or from_nominal):
+        raise ValueError(f"no ratio found in split row for {row['security_code']}: {text}")
+    return from_unit or from_nominal
 
 
 def previous_trading_day(day, count=1):
@@ -82,8 +67,7 @@ def previous_trading_day(day, count=1):
 
 
 def build_records(ksei_rows):
-    """One row per (symbol, ex-date). Different ratios on one day compound (KLAS 2024: bonus 5:3 then
-    stock dividend 12:1); the same ratio filed under two types is one event (MEJA and MEGA 2026: IDX listed one issue).
+    """One row per (symbol, ex-date); two different split ratios for one recording date is an error.
 
     Ex-date is the trading day before the recording date. KSEI's own cum_date is always three trading days before
     the recording date, so a mismatch means the holiday calendar is stale and the ex-date cannot be trusted.
@@ -103,16 +87,14 @@ def build_records(ksei_rows):
             errors.append(f"{code} {record_date}: KSEI cum date {row['cum_date'][:10]} does not fit the IDX holiday "
                           f"calendar, update the holidays package")
             continue
-        events.setdefault((code, record_date), {}).setdefault(factor, set()).add(row["type_of_ca"])
+        events.setdefault((code, record_date), set()).add(factor)
 
     records = []
-    for (code, record_date), parts in sorted(events.items()):
-        factor = Fraction(1)
-        for part, kinds in parts.items():
-            factor *= part
-            if len(kinds) > 1:
-                LOGGER.warning(f"{code} {record_date}: {sorted(kinds)} share the ratio {part}, counted once")
-        kinds = set().union(*parts.values())
+    for (code, record_date), factors in sorted(events.items()):
+        if len(factors) > 1:
+            errors.append(f"{code} {record_date}: KSEI lists split ratios {sorted(map(str, factors))}")
+            continue
+        factor = factors.pop()
         ex_date = previous_trading_day(record_date)
         records.append({
             "symbol": f"{code}.JK",
@@ -121,7 +103,6 @@ def build_records(ksei_rows):
             "cum_date": previous_trading_day(ex_date).isoformat(),
             "recording_date": record_date.isoformat(),
             "ratio": f"{factor.denominator}:{factor.numerator}",
-            "is_split": kinds == {"MANDATORY CONVERSION"},
         })
     return records, errors
 
@@ -144,7 +125,6 @@ def parse_sahamidx(html):
             **dates,
             "split_ratio": round(int(ratio.group(2)) / int(ratio.group(1)), 5),
             "ratio": cells["Ratio"],
-            "is_split": True,
         })
     return records
 
@@ -242,17 +222,13 @@ class StockSplitChecker:
         self.supabase_client.table("idx_stock_split").upsert(rows).execute()
         LOGGER.info(f"Successfully upserted {len(rows)} data to database")
 
-        # Insert news, only for splits: the endpoint writes stock split articles
-        splits = [row for row, record in zip(rows, self.retrieved_records) if record["is_split"]]
-        if not splits:
-            return
         LOGGER.info("Sending data to external endpoint")
         api_key = os.getenv("API_KEY")
         headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
         response = requests.post(
             "https://sectors-news-endpoint.fly.dev/stock-split",
             headers=headers,
-            data=json.dumps(splits)
+            data=json.dumps(rows)
         )
         if response.status_code == 200:
             LOGGER.info("Successfully sent data to external endpoint")
