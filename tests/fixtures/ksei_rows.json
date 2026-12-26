@@ -1,0 +1,178 @@
+[
+ {
+  "type_of_ca": "MANDATORY CONVERSION",
+  "security_code": "NETV",
+  "cum_date": "2024-10-18 00:00:00",
+  "record_date": "2024-10-23 00:00:00",
+  "effective_date": "2024-10-24 00:00:00",
+  "description": "Rasio Pengabungan Nilai Nominal Saham (Reverse Stock Split) dengan Nilai Nominal\n Lama Rp 100,- per saham menjadi Nominal baru Rp 200,- per saham. Rasio penggabungan unit saham 2:1"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "KLAS",
+  "cum_date": "2024-11-07 00:00:00",
+  "record_date": "2024-11-12 00:00:00",
+  "effective_date": "2024-11-29 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 5 saham lama akan memperoleh 3 (tiga) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "STOCK DIVIDEND",
+  "security_code": "KLAS",
+  "cum_date": "2024-11-07 00:00:00",
+  "record_date": "2024-11-12 00:00:00",
+  "effective_date": "2024-11-29 00:00:00",
+  "description": "Rasio Dividen Saham adalah setiap 12 (dua belas) saham lama akan mendapatkan 1 (satu) saham baru"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "ADRO",
+  "cum_date": "2024-11-25 00:00:00",
+  "record_date": "2024-11-29 00:00:00",
+  "effective_date": "2024-12-02 00:00:00",
+  "description": "Data CA atas PUPS ADRO dengan rasio setiap 4.389 saham Perse\nroan yang namanya tercatat dalam DPS tanggal 29 November 2024 mempunyai 1.000 Hak Membeli Saham , untuk membeli 1 (satu) saham AADI dengan harga Pelaksanaan yang akan diumumkan pada tanggal 5 Desember 2024."
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "UFOE",
+  "cum_date": "2024-12-02 00:00:00",
+  "record_date": "2024-12-05 00:00:00",
+  "effective_date": "2024-12-24 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 1000 saham lama akan memperoleh 267 (dua ratus enam puluh tujuh) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "GMFI",
+  "cum_date": "2024-12-19 00:00:00",
+  "record_date": "2024-12-24 00:00:00",
+  "effective_date": "2024-12-27 00:00:00",
+  "description": "Data CA atas Right Issue GMFI dengan rasio setiap 1.000.000.000 saham Perse\nroan yang namanya tercatat dalam DPS tanggal 24 Desember 2024 mempunyai 361.473.382 HMETD , untuk membeli 1 (satu) saham baru dengan harga Pelaksanaan Rp 46,-"
+ },
+ {
+  "type_of_ca": "MIXED DIVIDEND",
+  "security_code": "KKGI",
+  "cum_date": "2024-12-27 00:00:00",
+  "record_date": "2025-01-03 00:00:00",
+  "effective_date": "2025-01-17 00:00:00",
+  "description": "Rasio Dividen Interim adalah setiap 1 (satu) saham akan memperoleh Rp 15 (lima belas Rupiah) dan Dividen Saham adalah setiap 10.000 (sepuluh ribu) saham lama akan memperoleh 53 (lima puluh tiga) saham baru."
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "MFIN",
+  "cum_date": "2025-04-25 00:00:00",
+  "record_date": "2025-04-30 00:00:00",
+  "effective_date": "2025-05-22 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 1.000 saham lama akan memperoleh 867,840656 (delapan ratus enam puluh tujuh koma delapan empat nol enam lima enam) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "CLEO",
+  "cum_date": "2025-06-04 00:00:00",
+  "record_date": "2025-06-11 00:00:00",
+  "effective_date": "2025-06-26 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 1 saham lama akan memperoleh 1 (satu) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "MIXED DIVIDEND",
+  "security_code": "MEGA",
+  "cum_date": "2026-04-08 00:00:00",
+  "record_date": "2026-04-13 00:00:00",
+  "effective_date": "2026-04-30 00:00:00",
+  "description": "Rasio Dividen Tunai adalah setiap 1 (satu) saham akan memperoleh Rp 171,947293 (seratus tujuh puluh satu Rupiah koma sembilan empat tujuh dua sembilan tiga) dan Saham Bonus adalah setiap 1 (satu) saham lama akan memperoleh 1 (satu) saham baru."
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "MEGA",
+  "cum_date": "2026-04-08 00:00:00",
+  "record_date": "2026-04-13 00:00:00",
+  "effective_date": "2026-04-30 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 1 saham lama akan memperoleh 1 (satu) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "MEJA",
+  "cum_date": "2026-04-15 00:00:00",
+  "record_date": "2026-04-20 00:00:00",
+  "effective_date": "2026-05-08 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 6 (enam) saham lama akan memperoleh 1 (satu) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "STOCK DIVIDEND",
+  "security_code": "MEJA",
+  "cum_date": "2026-04-15 00:00:00",
+  "record_date": "2026-04-20 00:00:00",
+  "effective_date": "2026-05-08 00:00:00",
+  "description": "Rasio Dividen Saham adalah setiap 6 (enam) saham lama akan mendapatkan 1 (satu) saham baru"
+ },
+ {
+  "type_of_ca": "MANDATORY CONVERSION",
+  "security_code": "CYBR",
+  "cum_date": "2026-05-11 00:00:00",
+  "record_date": "2026-05-18 00:00:00",
+  "effective_date": "2026-05-19 00:00:00",
+  "description": "Rasio Pemecahan Nilai Nominal Saham (Stock Split) dengan Nilai Nominal Lama Rp 25,- per saham menjadi Nominal baru Rp 12,5,- per saham. Rasio pemecahan unit saham\n 1:2"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "PPGL",
+  "cum_date": "2026-10-30 00:00:00",
+  "record_date": "2026-11-04 00:00:00",
+  "effective_date": "2026-11-25 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 6 (enam) saham lama akan memperoleh 4 (empat) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "MANDATORY CONVERSION",
+  "security_code": "RDTX",
+  "cum_date": "2026-11-20 00:00:00",
+  "record_date": "2026-11-25 00:00:00",
+  "effective_date": "2026-11-26 00:00:00",
+  "description": "Rasio Pemecahan Nilai Nominal Saham (Stock Split) dengan Nilai Nominal Lama Rp 500,- per saham menjadi Nominal baru Rp 25,- per saham. Rasio pemecahan unit saham\n 1:20"
+ },
+ {
+  "type_of_ca": "MANDATORY CONVERSION",
+  "security_code": "TSLA03XXSCFS",
+  "cum_date": "2024-09-27 00:00:00",
+  "record_date": "2024-10-02 00:00:00",
+  "effective_date": "2024-10-03 00:00:00",
+  "description": "Pelaksanaan Pembayaran Amortisasi ke-01 (Satu) SUKUK YANG DITAWARKAN MELALUI LAYANAN URUN DANA 3 PT TESLA DAYA ELEKTRIKA TAHUN 2024\r\nJumlah Efek Sebelum Amortisasi : 4,040,000,000\r\nJumlah Amortisasi : 2,379,830,263\r\nJumlah Efek Setelah Amortisasi : 1,660,169,737"
+ },
+ {
+  "type_of_ca": "VOLUNTARY CONVERSION",
+  "security_code": "MEJA",
+  "cum_date": null,
+  "record_date": null,
+  "effective_date": "2026-04-28 00:00:00",
+  "description": "Penawaran Tender Wajib atas saham PT HARTA DJAYA KARYA Tbk (MEJA) dengan harga penawaran Rp66 (Enam Puluh Enam Rupiah)\r per saham."
+ },
+ {
+  "type_of_ca": "CASH DIVIDEND",
+  "security_code": "MEGA",
+  "cum_date": "2026-04-08 00:00:00",
+  "record_date": "2026-04-13 00:00:00",
+  "effective_date": "2026-04-30 00:00:00",
+  "description": "Rasio Dividen Tunai adalah setiap 1 (satu) saham akan memperoleh Rp 171,947293 (seratus tujuh puluh satu Rupiah koma sembilan empat tujun dua sembilan tiga)"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "MMIX",
+  "cum_date": "2025-10-22 00:00:00",
+  "record_date": "2025-10-27 00:00:00",
+  "effective_date": "2025-11-10 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 1 saham lama akan memperoleh 1 (satu) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "RISE",
+  "cum_date": "2026-01-15 00:00:00",
+  "record_date": "2026-01-21 00:00:00",
+  "effective_date": "2026-02-09 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 25 saham lama akan memperoleh 12 (dua belas) sa\nham bonus"
+ },
+ {
+  "type_of_ca": "RIGHT DISTRIBUTION",
+  "security_code": "WGSH",
+  "cum_date": "2026-04-01 00:00:00",
+  "record_date": "2026-04-07 00:00:00",
+  "effective_date": "2026-04-24 00:00:00",
+  "description": "Rasio pembagian saham bonus adalah setiap 1 saham lama akan memperoleh 1 (satu) sa\nham bonus"
+ }
+]
