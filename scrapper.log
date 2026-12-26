@@ -3903,3 +3903,22 @@
 2026-12-25 05:11:53 [ERROR] - Fail to delete record: {'symbol': 'PKPK.JK', 'date': '2026-12-29', 'split_ratio': 10.0, 'updated_on': '2026-12-23T18:49:56.369499+00:00', 'applied_on': None, 'cum_date': '2026-12-28', 'recording_date': '2026-12-30', 'ratio': '1:10'}. Error: {'message': 'Could not find the function public.delete_stock_split_records(date, ratio, split_ratio, symbol, updated_on) in the schema cache', 'code': 'PGRST202', 'hint': 'Perhaps you meant to call the function public.delete_stock_split_records(date, split_ratio, symbol, updated_on)', 'details': 'Searched for the function public.delete_stock_split_records with parameters date, ratio, split_ratio, symbol, updated_on or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.'}
 2026-12-25 05:11:53 [ERROR] - Fail to delete record: {'symbol': 'ADES.JK', 'date': '2027-01-15', 'split_ratio': 10.0, 'updated_on': '2026-11-12T06:28:48.801793+00:00', 'applied_on': None, 'cum_date': '2027-01-14', 'recording_date': '2027-01-18', 'ratio': '1 : 10'}. Error: {'message': 'Could not find the function public.delete_stock_split_records(date, ratio, split_ratio, symbol, updated_on) in the schema cache', 'code': 'PGRST202', 'hint': 'Perhaps you meant to call the function public.delete_stock_split_records(date, split_ratio, symbol, updated_on)', 'details': 'Searched for the function public.delete_stock_split_records with parameters date, ratio, split_ratio, symbol, updated_on or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.'}
 2026-12-25 05:11:53 [WARNING] - No records to upsert to database. All data is up to date
+2026-12-26 05:10:02 [INFO] - Init Global Variable
+2026-12-26 05:10:04 [INFO] - some data are null: None None None
+2026-12-26 05:10:06 [INFO] - Extracted data: [
+  {
+    "symbol": "ADES.JK",
+    "date": "2027-01-15",
+    "split_ratio": 10.0,
+    "cum_date": "2027-01-14",
+    "recording_date": "2027-01-18",
+    "ratio": "1 : 10"
+  }
+]
+2026-12-26 05:10:06 [INFO] - Extracted 1 data
+2026-12-26 05:10:06 [INFO] - Deleting records due to update in source
+2026-12-26 05:10:07 [ERROR] - Fail to delete record: {'symbol': 'PKPK.JK', 'date': '2026-12-29', 'split_ratio': 10.0, 'updated_on': '2026-12-23T18:49:56.369499+00:00', 'applied_on': None, 'cum_date': '2026-12-28', 'recording_date': '2026-12-30', 'ratio': '1:10'}. Error: {'message': 'Could not find the function public.delete_stock_split_records(date, ratio, split_ratio, symbol, updated_on) in the schema cache', 'code': 'PGRST202', 'hint': 'Perhaps you meant to call the function public.delete_stock_split_records(date, split_ratio, symbol, updated_on)', 'details': 'Searched for the function public.delete_stock_split_records with parameters date, ratio, split_ratio, symbol, updated_on or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.'}
+2026-12-26 05:10:07 [ERROR] - Fail to delete record: {'symbol': 'ADES.JK', 'date': '2027-01-15', 'split_ratio': 10.0, 'updated_on': '2026-11-12T06:28:48.801793+00:00', 'applied_on': None, 'cum_date': '2027-01-14', 'recording_date': '2027-01-18', 'ratio': '1 : 10'}. Error: {'message': 'Could not find the function public.delete_stock_split_records(date, ratio, split_ratio, symbol, updated_on) in the schema cache', 'code': 'PGRST202', 'hint': 'Perhaps you meant to call the function public.delete_stock_split_records(date, split_ratio, symbol, updated_on)', 'details': 'Searched for the function public.delete_stock_split_records with parameters date, ratio, split_ratio, symbol, updated_on or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.'}
+2026-12-26 05:10:08 [INFO] - Successfully upserted 1 data to database
+2026-12-26 05:10:08 [INFO] - Sending data to external endpoint
+2026-12-26 05:10:25 [INFO] - Failed to send data to external endpoint. Status code: 401
